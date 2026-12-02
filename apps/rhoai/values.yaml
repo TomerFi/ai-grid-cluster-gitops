@@ -38,6 +38,11 @@ dependencies:
       # Leave olm.config unset: that policy adds AI_GRID_CERT_MANAGER_READY to the Subscription's
       # spec.config.env, and an env list rendered here would make Argo and the policy alternately
       # replace it, restarting OTel each time.
+  # The rhai-on-openshift-chart otherwise creates a duplicate OperatorGroup in
+  # nvidia-gpu-operator, colliding with the existing one and failing the GPU
+  # operator CSV with TooManyOperatorGroups. The operator is hand-managed.
+  nvidiaGPUOperator:
+    enabled: false
 # The payload's Grid runtimes. Argo renders these charts, not the operator, so
 # they name the images the operator's payload ships.
 global:
