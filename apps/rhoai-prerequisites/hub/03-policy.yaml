@@ -315,7 +315,7 @@ spec:
                       mirrors:
                         - registry.stage.redhat.io/rhaii
                       {{ if not $hcp }}
-                      mirrorSourcePolicy: ContactSource
+                      mirrorSourcePolicy: AllowContactingSource
                       {{ end }}
                     - source: registry.redhat.io/rhaii-early-access
                       mirrors:
